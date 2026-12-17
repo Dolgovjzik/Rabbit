@@ -15,6 +15,7 @@ jobs:
         with:
           gradle-version: 8.7
       - run: unzip -o RabbitPilot.zip
+      - run: sed -i 's/catch (_:/catch (e:/' RabbitPilot/app/src/main/java/com/example/rabbitpilot/GameView.kt
       - run: gradle assembleDebug
         working-directory: RabbitPilot
       - uses: actions/upload-artifact@v4
